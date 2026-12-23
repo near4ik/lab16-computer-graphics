@@ -1,0 +1,75 @@
+object Form1: TForm1
+  Left = 320
+  Height = 680
+  Top = 140
+  Width = 980
+  Caption = 'Form1'
+  ClientHeight = 680
+  ClientWidth = 980
+  OnCreate = FormCreate
+  LCLVersion = '2.2.6.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 46
+    Top = 0
+    Width = 980
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 46
+    ClientWidth = 980
+    TabOrder = 0
+    object ButtonOpenObj: TButton
+      Left = 16
+      Height = 28
+      Top = 10
+      Width = 125
+      Caption = 'Открыть OBJ'
+      OnClick = ButtonOpenObjClick
+      TabOrder = 0
+    end
+    object ButtonResetView: TButton
+      Left = 152
+      Height = 28
+      Top = 10
+      Width = 115
+      Caption = 'Сброс вида'
+      OnClick = ButtonResetViewClick
+      TabOrder = 1
+    end
+    object CheckBoxWireframe: TCheckBox
+      Left = 284
+      Height = 20
+      Top = 14
+      Width = 190
+      Caption = 'Показывать рёбра (сетку)'
+      Checked = True
+      OnChange = CheckBoxWireframeChange
+      State = cbChecked
+      TabOrder = 2
+    end
+  end
+  object LabelInfo: TLabel
+    Left = 16
+    Height = 16
+    Top = 52
+    Width = 420
+    Caption = 'Нажмите "Открыть OBJ" для загрузки 3D-модели и связанного MTL-файла.'
+    ParentColor = False
+  end
+  object PaintBox1: TPaintBox
+    Left = 16
+    Height = 588
+    Top = 76
+    Width = 948
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    OnMouseDown = PaintBox1MouseDown
+    OnMouseMove = PaintBox1MouseMove
+    OnMouseUp = PaintBox1MouseUp
+    OnPaint = PaintBox1Paint
+  end
+  object OpenDialog1: TOpenDialog
+    Filter = 'Wavefront OBJ (*.obj)|*.obj|All files (*.*)|*.*'
+    Left = 920
+    Top = 12
+  end
+end
